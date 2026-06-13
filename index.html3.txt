@@ -1,0 +1,653 @@
+/**
+ * CREATORVAULT — CORE FUNCTIONALITY
+ * Vanilla JavaScript, zero dependencies
+ */
+
+/* ============================================
+   DATA
+   ============================================ */
+
+const categories = [
+  { id: 'design-tools', name: 'Design Tools', icon: '🎨', description: 'UI/UX design, prototyping, and graphics software', count: 1240 },
+  { id: 'ai-tools', name: 'AI Tools', icon: '🤖', description: 'Artificial intelligence powered creative tools', count: 856 },
+  { id: 'fonts', name: 'Fonts', icon: '🔤', description: 'Free typefaces and typography resources', count: 2100 },
+  { id: 'ui-kits', name: 'UI Kits', icon: '📱', description: 'Interface components and design systems', count: 645 },
+  { id: 'mockups', name: 'Mockups', icon: '🖼', description: 'Product and device mockup templates', count: 780 },
+  { id: 'stock-photos', name: 'Stock Photos', icon: '📷', description: 'High-quality free photography', count: 1560 },
+  { id: 'video-tools', name: 'Video Tools', icon: '🎬', description: 'Editing, effects, and motion graphics', count: 420 },
+  { id: 'audio-resources', name: 'Audio Resources', icon: '🎵', description: 'Music, sound effects, and audio tools', count: 380 },
+  { id: 'developer-tools', name: 'Developer Tools', icon: '💻', description: 'Code editors, frameworks, and dev utilities', count: 950 },
+  { id: 'productivity', name: 'Productivity', icon: '🚀', description: 'Workflow and efficiency applications', count: 670 }
+];
+
+const resources = [
+  {
+    id: 1, name: "Figma", category: "Design Tools", featured: true,
+    description: "Collaborative interface design tool for building products together.",
+    longDescription: "Figma connects everyone in the design process so teams can deliver better products, faster. Brainstorm and ideate together in FigJam, then move seamlessly into Figma to design and prototype.",
+    features: ["Real-time collaboration", "Vector networks", "Auto-layout", "Prototyping", "Design systems", "Developer handoff"],
+    rating: 4.9, reviews: 14200, tags: ["UI Design", "Prototyping", "Team Collaboration"], url: "https://figma.com", color: "#F24E1E"
+  },
+  {
+    id: 2, name: "Canva", category: "Design Tools", featured: false,
+    description: "Graphic design platform for social media, presentations, and print.",
+    longDescription: "Canva is a free-to-use online graphic design tool. Use it to create social media posts, presentations, posters, videos, logos, and more.",
+    features: ["Drag-and-drop editor", "100K+ templates", "Brand kit", "Magic Resize", "Background remover", "Team collaboration"],
+    rating: 4.8, reviews: 28500, tags: ["Graphics", "Social Media", "Templates"], url: "https://canva.com", color: "#00C4CC"
+  },
+  {
+    id: 3, name: "Unsplash", category: "Stock Photos", featured: true,
+    description: "The internet's source of freely-usable images.",
+    longDescription: "Unsplash is a website dedicated to sharing stock photography under the Unsplash license. The website claims over 265,000 contributing photographers and generates more than 16 billion photo impressions per month.",
+    features: ["High-resolution photos", "Free for commercial use", "Curated collections", "API access", "Editorial content", "Photographer community"],
+    rating: 4.9, reviews: 18900, tags: ["Photography", "Free", "Commercial Use"], url: "https://unsplash.com", color: "#333333"
+  },
+  {
+    id: 4, name: "Pexels", category: "Stock Photos", featured: false,
+    description: "Free stock photos and videos shared by talented creators.",
+    longDescription: "Pexels provides high quality and completely free stock photos and videos licensed under the Pexels license. All photos are nicely tagged, searchable and also easy to discover.",
+    features: ["Free stock photos", "Free stock videos", "Pexels license", "Curated collections", "Upload your own", "API integration"],
+    rating: 4.7, reviews: 12400, tags: ["Photos", "Videos", "Free License"], url: "https://pexels.com", color: "#07A081"
+  },
+  {
+    id: 5, name: "Remove.bg", category: "AI Tools", featured: false,
+    description: "Remove image backgrounds automatically in 5 seconds.",
+    longDescription: "Remove.bg is a free service to remove the background of any photo. It works 100% automatically: You don't have to manually select the background/foreground layers to separate them.",
+    features: ["Automatic removal", "One-click process", "HD output", "API & plugins", "Bulk removal", "Design integrations"],
+    rating: 4.8, reviews: 9800, tags: ["Background Removal", "AI", "Photo Editing"], url: "https://remove.bg", color: "#2E6FF2"
+  },
+  {
+    id: 6, name: "Fontshare", category: "Fonts", featured: false,
+    description: "Free fonts for designers and creators from Indian Type Foundry.",
+    longDescription: "Fontshare is a free fonts service launched by the Indian Type Foundry. It provides high-quality fonts that are free for personal and commercial use.",
+    features: ["Commercial license", "Quality typefaces", "Variable fonts", "Web font API", "Curated pairs", "Regular updates"],
+    rating: 4.7, reviews: 5400, tags: ["Typography", "Free Commercial", "Variable Fonts"], url: "https://fontshare.com", color: "#FF6B6B"
+  },
+  {
+    id: 7, name: "Coolors", category: "Design Tools", featured: false,
+    description: "The super fast color palettes generator.",
+    longDescription: "Generate or browse beautiful color combinations for your designs. Create the perfect palette or get inspired by thousands of beautiful color schemes.",
+    features: ["Palette generator", "Color picker", "Contrast checker", "Image color extraction", "Blindness simulator", "Export to various formats"],
+    rating: 4.8, reviews: 11200, tags: ["Colors", "Palettes", "Accessibility"], url: "https://coolors.co", color: "#0066CC"
+  },
+  {
+    id: 8, name: "Freepik", category: "Design Tools", featured: false,
+    description: "Graphic resources for everyone: vectors, stock photos, PSD and icons.",
+    longDescription: "Freepik is a search engine that helps users find high-quality photos, vector images, illustrations and PSD files for their creative projects.",
+    features: ["Vectors & PSD", "Stock photos", "Icons collection", "AI image generator", "Daily updates", "Premium options"],
+    rating: 4.6, reviews: 15600, tags: ["Vectors", "PSD", "Icons"], url: "https://freepik.com", color: "#1273EB"
+  },
+  {
+    id: 9, name: "Spline", category: "Design Tools", featured: false,
+    description: "3D design tool for the web with real-time collaboration.",
+    longDescription: "Spline is a 3D design tool for the web with real-time collaboration. Create 3D objects, edit materials, and model 3D scenes with an easy-to-use interface.",
+    features: ["3D modeling", "Real-time collaboration", "Interactive experiences", "Physics simulations", "Material editing", "Code export"],
+    rating: 4.7, reviews: 3200, tags: ["3D", "Web Design", "Interactive"], url: "https://spline.design", color: "#FF7E5D"
+  },
+  {
+    id: 10, name: "LottieFiles", category: "Design Tools", featured: false,
+    description: "Lightweight, scalable animations for your projects.",
+    longDescription: "Lottie is an open-source animation file format that's tiny, high quality, scriptable, interactive, and can be manipulated at runtime.",
+    features: ["JSON-based animations", "Small file size", "Multi-platform", "After Effects plugin", "Animation marketplace", "Real-time preview"],
+    rating: 4.8, reviews: 7600, tags: ["Animation", "JSON", "Motion"], url: "https://lottiefiles.com", color: "#00DDB3"
+  },
+  {
+    id: 11, name: "Notion", category: "Productivity", featured: true,
+    description: "All-in-one workspace for notes, tasks, wikis, and databases.",
+    longDescription: "Notion is a single space where you can think, write, and plan. Capture thoughts, manage projects, or even run an entire company — and do it exactly the way you want.",
+    features: ["Notes & docs", "Kanban boards", "Databases", "Wikis", "AI assistant", "Team collaboration"],
+    rating: 4.9, reviews: 22100, tags: ["Workspace", "Notes", "Management"], url: "https://notion.so", color: "#000000"
+  },
+  {
+    id: 12, name: "CapCut", category: "Video Tools", featured: false,
+    description: "Free all-in-one video editing tool with AI features.",
+    longDescription: "CapCut is a free all-in-one video editing app that helps you create incredible videos. It offers easy-to-use editing features, AI tools, and millions of templates.",
+    features: ["Multi-track editing", "Auto captions", "AI effects", "Keyframes", "Speed curves", "Cloud storage"],
+    rating: 4.7, reviews: 19800, tags: ["Video Editing", "Mobile", "AI Effects"], url: "https://capcut.com", color: "#161823"
+  },
+  {
+    id: 13, name: "Google Fonts", category: "Fonts", featured: false,
+    description: "Library of free licensed font families for web and print.",
+    longDescription: "Google Fonts is a library of 1,000+ free licensed font families and APIs for convenient use via CSS and Android. The directory is searchable and filterable.",
+    features: ["1000+ font families", "Web-optimized", "Open source", "Variable fonts", "Easy integration", "Pairing suggestions"],
+    rating: 4.9, reviews: 31000, tags: ["Web Fonts", "Open Source", "Typography"], url: "https://fonts.google.com", color: "#4285F4"
+  },
+  {
+    id: 14, name: "GitHub", category: "Developer Tools", featured: false,
+    description: "Where the world builds software and collaborates on code.",
+    longDescription: "GitHub is the world's largest developer platform to build, scale, and deliver secure software. It provides hosting for software development and version control using Git.",
+    features: ["Git repositories", "Pull requests", "Actions & CI/CD", "Codespaces", "Copilot AI", "Security features"],
+    rating: 4.9, reviews: 45000, tags: ["Git", "Open Source", "Collaboration"], url: "https://github.com", color: "#181717"
+  },
+  {
+    id: 15, name: "VS Code", category: "Developer Tools", featured: false,
+    description: "Code editing. Redefined. Free, built on open source.",
+    longDescription: "Visual Studio Code is a code editor redefined and optimized for building and debugging modern web and cloud applications. Free, built on open source.",
+    features: ["IntelliSense", "Debugging", "Built-in Git", "Extensions", "Remote development", "Live Share"],
+    rating: 4.9, reviews: 38000, tags: ["Editor", "Microsoft", "Extensions"], url: "https://code.visualstudio.com", color: "#007ACC"
+  },
+  {
+    id: 16, name: "Vercel", category: "Developer Tools", featured: false,
+    description: "Develop. Preview. Ship. The frontend cloud platform.",
+    longDescription: "Vercel is the platform for frontend developers, providing the speed and reliability innovators need to create at the moment of inspiration.",
+    features: ["Instant deployments", "Preview mode", "Serverless functions", "Edge network", "Analytics", "CLI tools"],
+    rating: 4.8, reviews: 15400, tags: ["Deployment", "Hosting", "Serverless"], url: "https://vercel.com", color: "#000000"
+  },
+  {
+    id: 17, name: "Pixabay", category: "Stock Photos", featured: false,
+    description: "Stunning free images & royalty-free stock.",
+    longDescription: "Pixabay is a vibrant community of creatives, sharing copyright-free images and videos. All contents are released under the Pixabay License.",
+    features: ["1.9M+ images", "Videos & music", "Pixabay license", "SafeSearch", "Editor's Choice", "API access"],
+    rating: 4.6, reviews: 8900, tags: ["Stock", "Creative Commons", "Community"], url: "https://pixabay.com", color: "#2EC66D"
+  },
+  {
+    id: 18, name: "Framer", category: "Design Tools", featured: false,
+    description: "Design and publish stunning interactive websites.",
+    longDescription: "Framer is a web builder that allows you to design and publish production-ready sites without a dedicated engineering team.",
+    features: ["Visual design", "Site management", "Effects & animations", "CMS integration", "Figma import", "Hosting included"],
+    rating: 4.8, reviews: 6700, tags: ["Web Builder", "No-code", "Animations"], url: "https://framer.com", color: "#0055FF"
+  },
+  {
+    id: 19, name: "Dribbble", category: "Design Tools", featured: false,
+    description: "The leading destination to find & showcase creative work.",
+    longDescription: "Dribbble is the heart of the design community and the best resource to discover and connect with designers and jobs worldwide.",
+    features: ["Portfolio hosting", "Job board", "Inspiration feed", "Design teams", "Pro tools", "Playoffs"],
+    rating: 4.7, reviews: 13200, tags: ["Portfolio", "Inspiration", "Community"], url: "https://dribbble.com", color: "#EA4C89"
+  },
+  {
+    id: 20, name: "Behance", category: "Design Tools", featured: false,
+    description: "The world's largest creative network for showcasing work.",
+    longDescription: "Behance is the world's largest creative network for showcasing and discovering creative work. It's part of the Adobe family.",
+    features: ["Portfolio display", "Creative fields", "Job listings", "Live streaming", "Creative tools", "Adobe integration"],
+    rating: 4.7, reviews: 14500, tags: ["Portfolio", "Adobe", "Creative Network"], url: "https://behance.net", color: "#1769FF"
+  }
+];
+
+const testimonials = [
+  {
+    name: "Sarah Chen", role: "UI/UX Designer", avatar: "SC",
+    content: "CreatorVault has completely transformed my workflow. I discovered tools I never knew existed, and everything is actually free. No more digging through outdated lists!",
+    rating: 5
+  },
+  {
+    name: "Marcus Johnson", role: "Frontend Developer", avatar: "MJ",
+    content: "As a developer, finding quality free resources is tough. This directory saves me hours every week. The AI tools section alone is worth bookmarking.",
+    rating: 5
+  },
+  {
+    name: "Elena Rodriguez", role: "Content Creator", avatar: "ER",
+    content: "The curated collections are incredible. I found the perfect mockups for my product launches and the video tools section helped me upgrade my content quality instantly.",
+    rating: 5
+  }
+];
+
+const blogPosts = [
+  {
+    title: "Best AI Tools for Designers in 2026",
+    excerpt: "Discover the most powerful AI-powered design tools that are actually free and can 10x your creative workflow.",
+    date: "June 10, 2026", category: "AI Tools", readTime: "8 min read",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&auto=format&fit=crop"
+  },
+  {
+    title: "Top Free Fonts for Commercial Use",
+    excerpt: "A hand-picked collection of beautiful typefaces that come with full commercial licenses at zero cost.",
+    date: "June 5, 2026", category: "Fonts", readTime: "5 min read",
+    image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&auto=format&fit=crop"
+  },
+  {
+    title: "The Ultimate Mockup Collection",
+    excerpt: "Present your designs like a pro with these free, high-quality mockup templates for every device and surface.",
+    date: "May 28, 2026", category: "Mockups", readTime: "6 min read",
+    image: "https://images.unsplash.com/photo-1586717791821-3f44a5638d48?w=800&auto=format&fit=crop"
+  }
+];
+
+/* ============================================
+   STATE
+   ============================================ */
+
+let currentCategory = 'all';
+let currentSort = 'popular';
+let searchQuery = '';
+
+/* ============================================
+   DOM ELEMENTS
+   ============================================ */
+
+const preloader = document.getElementById('preloader');
+const navbar = document.getElementById('navbar');
+const themeToggle = document.getElementById('themeToggle');
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+const backToTop = document.getElementById('backToTop');
+const resourceModal = document.getElementById('resourceModal');
+const modalOverlay = document.getElementById('modalOverlay');
+const modalClose = document.getElementById('modalClose');
+const modalBody = document.getElementById('modalBody');
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+
+function getInitials(name) {
+  return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+}
+
+function formatNumber(num) {
+  if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+  return num.toString();
+}
+
+function renderStars(rating) {
+  const fullStars = Math.floor(rating);
+  const hasHalf = rating % 1 >= 0.5;
+  let html = '';
+  for (let i = 0; i < fullStars; i++) {
+    html += `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+  }
+  if (hasHalf) {
+    html += `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><linearGradient id="half"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="transparent"/></linearGradient></defs><path fill="url(#half)" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/><path fill="none" stroke="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+  }
+  return html;
+}
+
+/* ============================================
+   RENDER FUNCTIONS
+   ============================================ */
+
+function renderCategories() {
+  const grid = document.getElementById('categoriesGrid');
+  grid.innerHTML = categories.map(cat => `
+    <div class="category-card glass reveal" data-category="${cat.name}" role="button" tabindex="0" aria-label="Filter by ${cat.name}">
+      <div class="category-icon" aria-hidden="true">${cat.icon}</div>
+      <h3 class="category-name">${cat.name}</h3>
+      <p class="category-desc">${cat.description}</p>
+      <span class="category-count">${cat.count.toLocaleString()} resources</span>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('.category-card').forEach(card => {
+    const clickHandler = () => {
+      const catName = card.dataset.category;
+      document.getElementById('categoryFilter').value = catName;
+      currentCategory = catName;
+      renderResources();
+      document.getElementById('resources').scrollIntoView({ behavior: 'smooth' });
+    };
+    card.addEventListener('click', clickHandler);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        clickHandler();
+      }
+    });
+  });
+}
+
+function renderResources() {
+  let filtered = resources.filter(r => {
+    const matchesCategory = currentCategory === 'all' || r.category === currentCategory;
+    const q = searchQuery.toLowerCase();
+    const matchesSearch = !q ||
+      r.name.toLowerCase().includes(q) ||
+      r.description.toLowerCase().includes(q) ||
+      r.tags.some(tag => tag.toLowerCase().includes(q));
+    return matchesCategory && matchesSearch;
+  });
+
+  if (currentSort === 'popular') {
+    filtered.sort((a, b) => b.reviews - a.reviews);
+  } else if (currentSort === 'rating') {
+    filtered.sort((a, b) => b.rating - a.rating);
+  } else if (currentSort === 'newest') {
+    filtered.sort((a, b) => b.id - a.id);
+  }
+
+  const grid = document.getElementById('resourcesGrid');
+  const empty = document.getElementById('resourcesEmpty');
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+
+  empty.style.display = 'none';
+  grid.innerHTML = filtered.map(r => `
+    <article class="resource-card" data-id="${r.id}" tabindex="0" role="button" aria-label="View details for ${r.name}">
+      <div class="resource-thumb" style="background: linear-gradient(135deg, ${r.color}, ${r.color}dd);">
+        ${r.featured ? '<span class="resource-badge-featured">Featured</span>' : ''}
+        <span class="resource-initials" aria-hidden="true">${getInitials(r.name)}</span>
+      </div>
+      <div class="resource-content">
+        <div class="resource-meta">
+          <span class="resource-category">${r.category}</span>
+          <div class="resource-rating" aria-label="Rating: ${r.rating} out of 5">
+            ${renderStars(r.rating)}
+            <span>${r.rating}</span>
+          </div>
+        </div>
+        <h3 class="resource-name">${r.name}</h3>
+        <p class="resource-desc">${r.description}</p>
+        <div class="resource-footer">
+          <div class="resource-tags">
+            ${r.tags.slice(0, 2).map(t => `<span class="resource-tag">${t}</span>`).join('')}
+          </div>
+          <span class="resource-visit" aria-hidden="true">
+            Visit
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+  // Add click and keyboard handlers
+  grid.querySelectorAll('.resource-card').forEach(card => {
+    const open = () => {
+      const id = parseInt(card.dataset.id);
+      openModal(resources.find(r => r.id === id));
+    };
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open();
+      }
+    });
+  });
+}
+
+function renderTestimonials() {
+  const grid = document.getElementById('testimonialsGrid');
+  grid.innerHTML = testimonials.map(t => `
+    <div class="testimonial-card glass reveal">
+      <div class="testimonial-stars" aria-label="${t.rating} out of 5 stars">${'★'.repeat(t.rating)}</div>
+      <p class="testimonial-content">"${t.content}"</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar" aria-hidden="true">${t.avatar}</div>
+        <div class="testimonial-info">
+          <div class="testimonial-name">${t.name}</div>
+          <div class="testimonial-role">${t.role}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderBlog() {
+  const grid = document.getElementById('blogGrid');
+  grid.innerHTML = blogPosts.map(post => `
+    <article class="blog-card reveal">
+      <div class="blog-image" style="background-image: url('${post.image}')" role="img" aria-label="${post.title}"></div>
+      <div class="blog-content">
+        <div class="blog-meta">
+          <span class="blog-category">${post.category}</span>
+          <time class="blog-date" datetime="${post.date}">${post.date}</time>
+        </div>
+        <h3 class="blog-title">${post.title}</h3>
+        <p class="blog-excerpt">${post.excerpt}</p>
+        <div class="blog-footer">
+          <span class="blog-readtime">${post.readTime}</span>
+          <span class="blog-link">Read More →</span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function populateSelects() {
+  const catFilter = document.getElementById('categoryFilter');
+  const submitCat = document.getElementById('submitCategory');
+
+  categories.forEach(cat => {
+    const opt = document.createElement('option');
+    opt.value = cat.name;
+    opt.textContent = cat.name;
+    catFilter.appendChild(opt);
+
+    const opt2 = document.createElement('option');
+    opt2.value = cat.name;
+    opt2.textContent = cat.name;
+    submitCat.appendChild(opt2);
+  });
+}
+
+/* ============================================
+   MODAL
+   ============================================ */
+
+function openModal(resource) {
+  if (!resource) return;
+
+  modalBody.innerHTML = `
+    <div class="modal-header" style="background: linear-gradient(135deg, ${resource.color}, ${resource.color}dd);">
+      <div class="modal-initials" aria-hidden="true">${getInitials(resource.name)}</div>
+    </div>
+    <div class="modal-info">
+      <div class="modal-meta">
+        <span class="modal-category">${resource.category}</span>
+        ${resource.featured ? '<span class="badge-featured">Featured</span>' : ''}
+      </div>
+      <h2 id="modalTitle" class="modal-title">${resource.name}</h2>
+      <div class="modal-rating">
+        ${renderStars(resource.rating)}
+        <span>${resource.rating} (${formatNumber(resource.reviews)} reviews)</span>
+      </div>
+      <p class="modal-description">${resource.longDescription}</p>
+      <div class="modal-features">
+        <h3>Key Features</h3>
+        <ul>
+          ${resource.features.map(f => `<li>${f}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="modal-tags">
+        ${resource.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+      </div>
+      <a href="${resource.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+        Visit Website
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </a>
+    </div>
+  `;
+
+  resourceModal.classList.add('active');
+  resourceModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  modalClose.focus();
+}
+
+function closeModal() {
+  resourceModal.classList.remove('active');
+  resourceModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.nextElementSibling?.textContent || '';
+  const duration = 2000;
+  const start = performance.now();
+
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    const current = Math.floor(target * ease);
+    el.textContent = current.toLocaleString();
+    if (progress < 1) requestAnimationFrame(update);
+  }
+
+  requestAnimationFrame(update);
+}
+
+/* ============================================
+   EVENT LISTENERS
+   ============================================ */
+
+// Preloader
+window.addEventListener('load', () => {
+  setTimeout(() => preloader.classList.add('hidden'), 800);
+});
+
+// Theme Toggle
+themeToggle.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('creatorsvault-theme', next);
+});
+
+// Initialize theme
+const savedTheme = localStorage.getItem('creatorsvault-theme') || 'dark';
+document.documentElement.setAttribute('data-theme', savedTheme);
+
+// Mobile Menu
+mobileMenuBtn.addEventListener('click', () => {
+  const isActive = mobileMenu.classList.toggle('active');
+  mobileMenu.setAttribute('aria-hidden', !isActive);
+  mobileMenuBtn.setAttribute('aria-expanded', isActive);
+});
+
+// Sticky Nav & Back to Top
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add('sticky');
+  } else {
+    navbar.classList.remove('sticky');
+  }
+
+  if (window.scrollY > 600) {
+    backToTop.classList.add('visible');
+  } else {
+    backToTop.classList.remove('visible');
+  }
+});
+
+// Back to Top
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Smooth Scroll for Anchors
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      mobileMenu.classList.remove('active');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+});
+
+// Search & Filters
+document.getElementById('resourceSearch').addEventListener('input', (e) => {
+  searchQuery = e.target.value;
+  renderResources();
+});
+
+document.getElementById('categoryFilter').addEventListener('change', (e) => {
+  currentCategory = e.target.value;
+  renderResources();
+});
+
+document.getElementById('sortFilter').addEventListener('change', (e) => {
+  currentSort = e.target.value;
+  renderResources();
+});
+
+// Hero Search
+document.getElementById('heroSearchBtn').addEventListener('click', () => {
+  const query = document.getElementById('heroSearch').value.trim();
+  if (query) {
+    document.getElementById('resourceSearch').value = query;
+    searchQuery = query;
+    renderResources();
+    document.getElementById('resources').scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+document.getElementById('heroSearch').addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') {
+    document.getElementById('heroSearchBtn').click();
+  }
+});
+
+// Modal Controls
+modalClose.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', closeModal);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && resourceModal.classList.contains('active')) {
+    closeModal();
+  }
+});
+
+// Forms
+document.getElementById('submitForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const original = btn.textContent;
+  btn.textContent = 'Submitted Successfully!';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = original;
+    btn.disabled = false;
+    e.target.reset();
+  }, 3000);
+});
+
+document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  const input = e.target.querySelector('input');
+  btn.textContent = 'Subscribed!';
+  input.value = '';
+  setTimeout(() => {
+    btn.textContent = 'Subscribe';
+  }, 3000);
+});
+
+/* ============================================
+   INTERSECTION OBSERVERS
+   ============================================ */
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounter(entry.target);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+/* ============================================
+   INITIALIZATION
+   ============================================ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  populateSelects();
+  renderCategories();
+  renderResources();
+  renderTestimonials();
+  renderBlog();
+
+  // Observe reveals
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  document.querySelectorAll('.stat-number').forEach(el => counterObserver.observe(el));
+});

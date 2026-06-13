@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Primary Meta Tags -->
+  <title>CreatorVault — Discover the Best Free Resources for Creators</title>
+  <meta name="description" content="Hand-picked free tools, fonts, mockups, AI resources, and creative assets trusted by designers, developers, and content creators.">
+  <meta name="keywords" content="free resources, design tools, AI tools, fonts, mockups, stock photos, video editing, productivity, creator tools">
+  <meta name="author" content="CreatorVault">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://creatorsvault.com/">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://creatorsvault.com/">
+  <meta property="og:title" content="CreatorVault — Discover the Best Free Resources for Creators">
+  <meta property="og:description" content="Curated collection of free design tools, AI tools, fonts, stock photos, and creative assets.">
+  <meta property="og:image" content="https://creatorsvault.com/og-image.jpg">
+  <meta property="og:site_name" content="CreatorVault">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://creatorsvault.com/">
+  <meta name="twitter:title" content="CreatorVault — Discover the Best Free Resources for Creators">
+  <meta name="twitter:description" content="Hand-picked free tools and creative assets for digital creators.">
+  <meta name="twitter:image" content="https://creatorsvault.com/og-image.jpg">
+  
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#0F172A">
+  
+  <!-- Preconnect for Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "CreatorVault",
+    "url": "https://creatorsvault.com",
+    "description": "Curated collection of the best free resources for digital creators.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://creatorsvault.com/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "CreatorVault",
+    "url": "https://creatorsvault.com",
+    "logo": "https://creatorsvault.com/logo.png",
+    "sameAs": [
+      "https://twitter.com/creatorsvault",
+      "https://youtube.com/@creatorsvault",
+      "https://instagram.com/creatorsvault",
+      "https://linkedin.com/company/creatorsvault"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-content">
+      <div class="preloader-logo">CreatorVault</div>
+      <div class="preloader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container nav-container">
+      <a href="#" class="logo" aria-label="CreatorVault Home">
+        <span class="logo-icon">CV</span>
+        <span class="logo-text">CreatorVault</span>
+      </a>
+      
+      <div class="nav-links" id="navLinks">
+        <a href="#resources" class="nav-link">Resources</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#blog" class="nav-link">Blog</a>
+        <a href="#submit" class="nav-link">Submit</a>
+      </div>
+      
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-links">
+      <a href="#resources" class="mobile-link">Resources</a>
+      <a href="#categories" class="mobile-link">Categories</a>
+      <a href="#blog" class="mobile-link">Blog</a>
+      <a href="#submit" class="mobile-link">Submit Resource</a>
+      <a href="#newsletter" class="mobile-link">Newsletter</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero" aria-label="Hero">
+    <div class="hero-bg">
+      <div class="gradient-orb orb-1"></div>
+      <div class="gradient-orb orb-2"></div>
+      <div class="gradient-orb orb-3"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-badge reveal">
+        <span class="badge-dot"></span>
+        Curated for Creators
+      </div>
+      <h1 class="hero-title reveal">
+        Discover the Best Free Resources for <span class="gradient-text">Creators</span>
+      </h1>
+      <p class="hero-subtitle reveal">
+        Hand-picked tools, fonts, mockups, AI resources, and creative assets trusted by designers, developers, and content creators worldwide.
+      </p>
+      <div class="hero-search reveal">
+        <input 
+          type="text" 
+          id="heroSearch" 
+          class="search-input" 
+          placeholder="Search for tools, fonts, assets..." 
+          aria-label="Search resources"
+        >
+        <button class="search-btn" id="heroSearchBtn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+      </div>
+      <div class="hero-cta reveal">
+        <a href="#resources" class="btn btn-primary">Explore Resources</a>
+        <a href="#submit" class="btn btn-secondary">Submit Resource</a>
+      </div>
+      <div class="hero-stats-mini reveal">
+        <span>5000+ Resources</span>
+        <span class="dot" aria-hidden="true">•</span>
+        <span>100% Free</span>
+        <span class="dot" aria-hidden="true">•</span>
+        <span>Updated Weekly</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics Section -->
+  <section class="stats" id="stats" aria-label="Statistics">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-value">
+            <span class="stat-number" data-target="5000">0</span>
+            <span class="stat-suffix">+</span>
+          </div>
+          <div class="stat-label">Resources</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-value">
+            <span class="stat-number" data-target="100">0</span>
+            <span class="stat-suffix">K+</span>
+          </div>
+          <div class="stat-label">Monthly Visitors</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-value">
+            <span class="stat-number" data-target="50">0</span>
+            <span class="stat-suffix">+</span>
+          </div>
+          <div class="stat-label">Categories</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-value">
+            <span class="stat-number" data-target="100">0</span>
+            <span class="stat-suffix">%</span>
+          </div>
+          <div class="stat-label">Free Access</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories" id="categories" aria-label="Categories">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">Browse by <span class="gradient-text">Category</span></h2>
+        <p class="section-subtitle">Find exactly what you need from our curated collections</p>
+      </div>
+      <div class="categories-grid" id="categoriesGrid">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources Section -->
+  <section class="resources" id="resources" aria-label="Trending Resources">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">Trending <span class="gradient-text">Resources</span></h2>
+        <p class="section-subtitle">Most popular tools and assets this week</p>
+      </div>
+      
+      <div class="resources-controls reveal">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input 
+            type="text" 
+            id="resourceSearch" 
+            class="search-input" 
+            placeholder="Filter resources..." 
+            aria-label="Filter resources"
+          >
+        </div>
+        <div class="filter-group">
+          <label for="categoryFilter" class="visually-hidden">Filter by category</label>
+          <select id="categoryFilter" class="filter-select">
+            <option value="all">All Categories</option>
+          </select>
+          <label for="sortFilter" class="visually-hidden">Sort resources</label>
+          <select id="sortFilter" class="filter-select">
+            <option value="popular">Most Popular</option>
+            <option value="newest">Newest</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="resources-grid" id="resourcesGrid">
+        <!-- Rendered by JavaScript -->
+      </div>
+      
+      <div class="resources-empty" id="resourcesEmpty" role="status" aria-live="polite">
+        <p>No resources found matching your criteria. Try adjusting your search or filters.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials" id="testimonials" aria-label="Testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">Loved by <span class="gradient-text">Creators</span></h2>
+        <p class="section-subtitle">See what the community is saying</p>
+      </div>
+      <div class="testimonials-grid" id="testimonialsGrid">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Preview Section -->
+  <section class="blog" id="blog" aria-label="Blog">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">Latest from the <span class="gradient-text">Blog</span></h2>
+        <p class="section-subtitle">Tips, roundups, and creative inspiration</p>
+      </div>
+      <div class="blog-grid" id="blogGrid">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Submit Resource Section -->
+  <section class="submit" id="submit" aria-label="Submit a resource">
+    <div class="container">
+      <div class="submit-card glass reveal">
+        <div class="section-header">
+          <h2 class="section-title">Submit a <span class="gradient-text">Resource</span></h2>
+          <p class="section-subtitle">Found an amazing free tool? Share it with the community.</p>
+        </div>
+        <form class="submit-form" id="submitForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="submitName">Resource Name *</label>
+              <input type="text" id="submitName" name="name" required aria-required="true">
+            </div>
+            <div class="form-group">
+              <label for="submitUrl">Website URL *</label>
+              <input type="url" id="submitUrl" name="url" required aria-required="true" placeholder="https://">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="submitCategory">Category *</label>
+              <select id="submitCategory" name="category" required aria-required="true">
+                <option value="" disabled selected>Select a category</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="submitEmail">Your Email *</label>
+              <input type="email" id="submitEmail" name="email" required aria-required="true">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="submitDescription">Description *</label>
+            <textarea id="submitDescription" name="description" rows="4" required aria-required="true" placeholder="What makes this resource great?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Submit Resource</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="newsletter" id="newsletter" aria-label="Newsletter">
+    <div class="container">
+      <div class="newsletter-card glass reveal">
+        <h2 class="newsletter-title">Get New Resources Every Week</h2>
+        <p class="newsletter-subtitle">Join 50,000+ creators receiving weekly curated free resources and exclusive deals.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <label for="newsletterEmail" class="visually-hidden">Email address</label>
+          <input 
+            type="email" 
+            id="newsletterEmail" 
+            class="newsletter-input" 
+            placeholder="Enter your email address" 
+            required
+          >
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p class="newsletter-disclaimer">No spam. Unsubscribe anytime. Read our <a href="#">Privacy Policy</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo" aria-label="CreatorVault Home">
+            <span class="logo-icon">CV</span>
+            <span class="logo-text">CreatorVault</span>
+          </a>
+          <p class="footer-desc">
+            The curated directory of free resources for digital creators. Built with care for the global creative community.
+          </p>
+          <div class="social-links">
+            <a href="https://twitter.com/creatorsvault" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://youtube.com/@creatorsvault" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://instagram.com/creatorsvault" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://linkedin.com/company/creatorsvault" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+          </div>
+        </div>
+        
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Platform</h4>
+            <a href="#resources">All Resources</a>
+            <a href="#categories">Categories</a>
+            <a href="#blog">Blog</a>
+            <a href="#submit">Submit Resource</a>
+          </div>
+          <div class="footer-column">
+            <h4>Company</h4>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Advertise</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p> CreatorVault. All rights reserved.</p>
+        <p class="footer-made">Made for creators, by creators.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Resource Detail Modal -->
+  <div class="modal" id="resourceModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-content glass">
+      <button class="modal-close" id="modalClose" aria-label="Close resource details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <div class="modal-body" id="modalBody">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
